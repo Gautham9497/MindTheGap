@@ -1,0 +1,108 @@
+/* ── Flashcard Layout ─────────────────────────────── */
+.flashcard-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  height: 100%;
+  padding: 1rem 1.5rem 2rem;
+  gap: 1.25rem;
+}
+
+/* ── Top Row ─────────────────────────────────────── */
+.fc-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ── Back Button ────────────────────────────────────── */
+.fc-back-btn {
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  border-radius: 99px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  transition: all 0.2s ease;
+}
+
+.fc-back-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* ── Question Flashcard ──────────────────────────────── */
+.question-card {
+  flex: 1;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.question-text {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ── Card Transitions ──────────────────────────────── */
+.card-enter {
+  animation: cardSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.card-exit {
+  animation: cardSlideOut 0.38s ease-in forwards;
+}
+
+@keyframes cardSlideIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardSlideOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-16px) scale(0.97); }
+}
+
+/* ── Bottom Controls ─────────────────────────────────── */
+.flashcard-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* End session — styled like a real button */
+.end-session-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.6rem 1.5rem;
+  border-radius: 99px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  transition: all 0.2s ease;
+}
+
+.end-session-btn:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #b91c1c;
+}
